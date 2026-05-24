@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bootstrap</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <style>
+    .btn {
+      border: 1px solid red;
+    }
+    .remove {
+      border-radius: 5px;
+    }
+  </style>
+  <body>
+    <div class="container d-flex flex-column align-items-center">
+      <div class="bg-info">
+        <h1>我的代辦清單</h1>
+        <div>
+          <input class="listInput" />
+          <button class="btn">+</button>
+          <ul class="list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const put = document.querySelector(".listInput");
+      const run = document.querySelector(".list");
+      const btn = document.querySelector(".btn");
+
+      function fn() {
+        const add = document.createElement("li");
+        add.innerHTML = `
+        <input type="checkbox">
+        <label>${put.value}</label>
+        <button class="remove">🗑️</button>`;
+        const del = add.querySelector(".remove");
+        run.append(add);
+        put.value = "";
+        del.addEventListener("click", function () {
+          add.remove();
+        });
+      }
+
+      btn.addEventListener("click", fn);
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
